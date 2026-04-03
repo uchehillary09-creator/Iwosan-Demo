@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Iwosan Dental Clinic – Lagos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --cream:   #FAF8F4;
+    --warm:    #F5F0E8;
+    --gold:    #C89B4A;
+    --gold2:   #E8C06A;
+    --green:   #2D6A4F;
+    --mint:    #52B788;
+    --dark:    #1A1A2E;
+    --charcoal:#3D3D3D;
+    --gray:    #7A7A8C;
+    --white:   #FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+
+  /* ── NAV ── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 6%;background:rgba(250,248,244,.96);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(200,155,74,.2);
+    animation:slideDown .6s ease both;
+  }
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo-mark{width:42px;height:42px;border-radius:12px;
+    background:linear-gradient(135deg,var(--green),var(--mint));
+    display:flex;align-items:center;justify-content:center;font-size:20px;}
+  .logo-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--dark);line-height:1.1;}
+  .logo-name span{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:.6rem;color:var(--gold);letter-spacing:2.5px;font-weight:600;}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{color:var(--charcoal);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;}
+  .nav-links a:hover{color:var(--green);}
+  .nav-cta{background:var(--green);color:var(--white);padding:10px 22px;border-radius:50px;
+    font-size:.88rem;font-weight:600;text-decoration:none;transition:background .2s,transform .2s;}
+  .nav-cta:hover{background:var(--mint);transform:translateY(-1px);}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:100vh;
+    background:linear-gradient(160deg,var(--warm) 0%,var(--cream) 60%);
+    display:flex;align-items:center;
+    padding:130px 6% 80px;
+    position:relative;overflow:hidden;
+  }
+  .hero-blob{
+    position:absolute;right:-8%;top:10%;
+    width:580px;height:580px;border-radius:60% 40% 50% 50% / 60% 50% 40% 50%;
+    background:linear-gradient(135deg,rgba(45,106,79,.12),rgba(82,183,136,.08));
+    animation:morphBlob 10s ease-in-out infinite;
+  }
+  .hero-blob2{
+    position:absolute;left:-5%;bottom:5%;
+    width:350px;height:350px;border-radius:40% 60% 60% 40% / 50% 40% 60% 50%;
+    background:linear-gradient(135deg,rgba(200,155,74,.08),rgba(232,192,106,.05));
+    animation:morphBlob 14s ease-in-out infinite reverse;
+  }
+  .hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;
+    background:rgba(45,106,79,.1);border:1px solid rgba(45,106,79,.25);
+    padding:6px 16px;border-radius:50px;font-size:.75rem;color:var(--green);
+    letter-spacing:1.5px;font-weight:600;text-transform:uppercase;
+    margin-bottom:22px;animation:fadeUp .7s .2s both;}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,4rem);
+    color:var(--dark);line-height:1.15;margin-bottom:20px;font-weight:700;
+    animation:fadeUp .7s .3s both;}
+  .hero h1 em{color:var(--green);font-style:italic;}
+  .hero p{color:var(--gray);font-size:1rem;line-height:1.8;max-width:480px;
+    margin-bottom:36px;animation:fadeUp .7s .4s both;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .7s .5s both;}
+  .btn-green{background:var(--green);color:var(--white);padding:14px 30px;
+    border-radius:50px;font-weight:600;text-decoration:none;font-size:.95rem;
+    box-shadow:0 8px 30px rgba(45,106,79,.3);transition:transform .2s,box-shadow .2s;}
+  .btn-green:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(45,106,79,.4);}
+  .btn-outline{border:2px solid var(--green);color:var(--green);padding:14px 28px;
+    border-radius:50px;font-weight:600;text-decoration:none;font-size:.95rem;
+    transition:background .2s,color .2s;}
+  .btn-outline:hover{background:var(--green);color:var(--white);}
+
+  .hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;animation:fadeUp .7s .6s both;}
+  .pill{background:var(--white);border:1px solid rgba(45,106,79,.15);
+    padding:8px 16px;border-radius:50px;font-size:.8rem;color:var(--charcoal);
+    font-weight:500;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+
+  /* Tooth visual */
+  .hero-visual{display:flex;justify-content:center;align-items:center;position:relative;animation:fadeUp .7s .4s both;}
+  .tooth-card{
+    background:var(--white);border-radius:30px;padding:40px;
+    box-shadow:0 30px 80px rgba(45,106,79,.15);
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    position:relative;border:1px solid rgba(45,106,79,.1);
+  }
+  .tooth-emoji{font-size:90px;line-height:1;}
+  .tooth-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;}
+  .t-stat{background:var(--warm);border-radius:14px;padding:14px;text-align:center;}
+  .t-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--green);}
+  .t-lbl{font-size:.72rem;color:var(--gray);letter-spacing:.5px;}
+  .badge-float{position:absolute;top:-14px;right:-14px;background:var(--gold);
+    color:var(--white);border-radius:50px;padding:8px 16px;font-size:.78rem;font-weight:700;
+    box-shadow:0 4px 20px rgba(200,155,74,.4);}
+
+  /* ── TRUST ── */
+  .trust{background:var(--green);padding:20px 6%;
+    display:flex;justify-content:center;align-items:center;gap:48px;flex-wrap:wrap;}
+  .t-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.9);font-size:.88rem;font-weight:500;}
+
+  /* ── SERVICES ── */
+  .services{padding:90px 6%;background:var(--cream);}
+  .sec-label{font-size:.72rem;color:var(--gold);letter-spacing:3px;font-weight:700;text-transform:uppercase;margin-bottom:10px;}
+  .sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3vw,3rem);color:var(--dark);margin-bottom:12px;font-weight:700;}
+  .sec-sub{color:var(--gray);font-size:.98rem;max-width:520px;line-height:1.75;}
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:50px;}
+  .svc{background:var(--white);border-radius:22px;padding:30px 24px;
+    border:1.5px solid transparent;transition:all .3s;cursor:pointer;
+    box-shadow:0 4px 20px rgba(0,0,0,.04);}
+  .svc:hover{border-color:var(--mint);transform:translateY(-5px);box-shadow:0 20px 50px rgba(45,106,79,.1);}
+  .svc-em{font-size:28px;margin-bottom:16px;display:block;}
+  .svc-name{font-weight:700;font-size:.95rem;color:var(--dark);margin-bottom:8px;}
+  .svc-text{font-size:.85rem;color:var(--gray);line-height:1.65;}
+
+  /* ── HOURS ── */
+  .hours{padding:80px 6%;background:var(--warm);}
+  .hours-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .contact-card{background:var(--white);border-radius:24px;padding:36px;box-shadow:0 10px 40px rgba(0,0,0,.07);}
+  .contact-card h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--dark);margin-bottom:20px;}
+  .contact-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--warm);}
+  .c-icon{width:42px;height:42px;border-radius:10px;background:rgba(45,106,79,.1);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .c-label{font-size:.78rem;color:var(--gray);margin-bottom:2px;}
+  .c-val{font-size:.92rem;font-weight:600;color:var(--dark);}
+  .hours-card{background:var(--white);border-radius:24px;padding:36px;box-shadow:0 10px 40px rgba(0,0,0,.07);}
+  .hours-card h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--dark);margin-bottom:20px;}
+  .h-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--warm);}
+  .h-day{font-size:.9rem;color:var(--charcoal);}
+  .h-time{font-size:.9rem;font-weight:600;}
+  .h-time.open{color:var(--green);}
+  .h-time.closed{color:#CCC;}
+
+  /* ── APPOINTMENT ── */
+  .appointment{padding:90px 6%;background:var(--cream);}
+  .appt-wrap{max-width:640px;margin:0 auto;text-align:center;}
+  .appt-wrap .sec-title{margin-bottom:8px;}
+  .appt-wrap .sec-sub{margin:0 auto 38px;}
+  .form-box{background:var(--white);border-radius:28px;padding:40px;box-shadow:0 15px 60px rgba(0,0,0,.08);text-align:left;}
+  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .f-group{display:flex;flex-direction:column;gap:6px;}
+  .f-group label{font-size:.78rem;color:var(--green);font-weight:700;letter-spacing:.4px;text-transform:uppercase;}
+  .f-group input,.f-group select,.f-group textarea{
+    padding:12px 16px;border:1.5px solid #E8E4DC;border-radius:12px;
+    font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;color:var(--dark);
+    background:var(--cream);outline:none;transition:border-color .2s;}
+  .f-group input:focus,.f-group select:focus,.f-group textarea:focus{border-color:var(--green);}
+  .f-group textarea{resize:none;height:90px;}
+  .f-full{grid-column:1/-1;}
+  .f-submit{width:100%;padding:15px;border:none;border-radius:50px;cursor:pointer;
+    background:linear-gradient(135deg,var(--green),var(--mint));color:var(--white);
+    font-size:1rem;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;
+    box-shadow:0 8px 30px rgba(45,106,79,.3);transition:transform .2s;margin-top:8px;}
+  .f-submit:hover{transform:translateY(-2px);}
+
+  /* ── FAQ ── */
+  .faq{padding:80px 6%;background:var(--warm);}
+  .faq-inner{max-width:700px;margin:0 auto;}
+  .faq-list{margin-top:40px;display:flex;flex-direction:column;gap:12px;}
+  .faq-item{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 2px 15px rgba(0,0,0,.05);}
+  .faq-q{padding:18px 22px;font-weight:600;font-size:.92rem;color:var(--dark);
+    cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+  .faq-q:hover{color:var(--green);}
+  .faq-a{padding:0 22px 16px;font-size:.88rem;color:var(--gray);line-height:1.7;display:none;}
+  .faq-item.open .faq-a{display:block;}
+  .faq-item.open .faq-q{color:var(--green);}
+  .arrow{transition:transform .3s;color:var(--mint);}
+  .faq-item.open .arrow{transform:rotate(180deg);}
+
+  /* ── FOOTER ── */
+  footer{background:var(--dark);color:rgba(255,255,255,.55);padding:52px 6% 28px;}
+  .f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+  .f-brand-name{font-family:'Cormorant Garamond',serif;color:var(--white);font-size:1.3rem;font-weight:700;}
+  .f-brand p{margin-top:12px;font-size:.85rem;line-height:1.7;}
+  .f-col h4{color:var(--white);font-size:.88rem;font-weight:700;margin-bottom:14px;letter-spacing:.5px;}
+  .f-col a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:.84rem;margin-bottom:8px;}
+  .f-col a:hover{color:var(--mint);}
+  .f-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;font-size:.78rem;
+    display:flex;justify-content:space-between;}
+  .f-bottom .highlight{color:var(--gold);}
+
+  /* ── ANIMS ── */
+  @keyframes slideDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes morphBlob{
+    0%,100%{border-radius:60% 40% 50% 50%/60% 50% 40% 50%;}
+    50%{border-radius:40% 60% 60% 40%/50% 60% 40% 60%;}
+  }
+
+  @media(max-width:768px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-visual{display:none;}
+    .hours-wrap{grid-template-columns:1fr;}
+    .f-row{grid-template-columns:1fr;}
+    .f-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-mark">🦷</div>
+    <div class="logo-name">Iwosan Dental<span>SMILE · HEALTH · CONFIDENCE</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#appointment">Contact</a></li>
+  </ul>
+  <a href="#appointment" class="nav-cta">Book Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">🦷 Lagos Dental Care Experts</div>
+      <h1>Your <em>Brightest</em><br/>Smile Starts Here.</h1>
+      <p>Gentle, modern dental care for the whole family. From cleanings to cosmetic dentistry — we make every visit comfortable and every smile count.</p>
+      <div class="hero-actions">
+        <a href="#appointment" class="btn-green">📅 Book an Appointment</a>
+        <a href="#services" class="btn-outline">Explore Services →</a>
+      </div>
+      <div class="hero-pills">
+        <span class="pill">✅ Pain-Free Treatments</span>
+        <span class="pill">👨‍👩‍👧 Family Friendly</span>
+        <span class="pill">🏅 Certified Dentists</span>
+        <span class="pill">📍 Lagos</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="tooth-card">
+        <div class="badge-float">⭐ 5-Star Rated</div>
+        <div class="tooth-emoji">🦷</div>
+        <div class="tooth-stats">
+          <div class="t-stat"><div class="t-num">8,000+</div><div class="t-lbl">HAPPY PATIENTS</div></div>
+          <div class="t-stat"><div class="t-num">12+</div><div class="t-lbl">YEARS IN LAGOS</div></div>
+          <div class="t-stat"><div class="t-num">15+</div><div class="t-lbl">SERVICES OFFERED</div></div>
+          <div class="t-stat"><div class="t-num">99%</div><div class="t-lbl">SATISFACTION</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="t-item">✅ Registered Dentists</div>
+  <div class="t-item">🏥 Modern Equipment</div>
+  <div class="t-item">💉 Painless Procedures</div>
+  <div class="t-item">📍 Lagos-Based</div>
+  <div class="t-item">🧒 Children Welcome</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-label">What We Offer</div>
+  <div class="sec-title">Our Dental Services</div>
+  <div class="sec-sub">Comprehensive dental care — from preventive check-ups to smile makeovers — all in a relaxed, welcoming environment.</div>
+  <div class="svc-grid">
+    <div class="svc"><span class="svc-em">🪥</span><div class="svc-name">Teeth Cleaning</div><div class="svc-text">Professional scaling and polishing to remove plaque, tartar, and surface stains for a healthier smile.</div></div>
+    <div class="svc"><span class="svc-em">🔍</span><div class="svc-name">Dental Examination</div><div class="svc-text">Thorough check-up with digital X-rays to detect cavities, gum disease, and other early issues.</div></div>
+    <div class="svc"><span class="svc-em">✨</span><div class="svc-name">Teeth Whitening</div><div class="svc-text">Safe, professional whitening treatments for a noticeably brighter smile in just one session.</div></div>
+    <div class="svc"><span class="svc-em">🦷</span><div class="svc-name">Fillings & Restorations</div><div class="svc-text">Natural-looking tooth-coloured fillings that restore the strength and appearance of damaged teeth.</div></div>
+    <div class="svc"><span class="svc-em">👑</span><div class="svc-name">Crowns & Bridges</div><div class="svc-text">Custom crowns and bridges to restore broken teeth or replace missing ones with durable, lifelike results.</div></div>
+    <div class="svc"><span class="svc-em">👶</span><div class="svc-name">Children's Dentistry</div><div class="svc-text">Gentle, fun, child-friendly dental care designed to build healthy habits from an early age.</div></div>
+  </div>
+</section>
+
+<!-- HOURS & CONTACT -->
+<section class="hours" id="hours">
+  <div class="hours-wrap">
+    <div class="contact-card">
+      <h3>Find &amp; Contact Us</h3>
+      <div class="contact-row">
+        <div class="c-icon">📍</div>
+        <div><div class="c-label">Location</div><div class="c-val">Lagos, Nigeria</div></div>
+      </div>
+      <div class="contact-row">
+        <div class="c-icon">📞</div>
+        <div><div class="c-label">Phone</div><div class="c-val">+234 000 000 0000</div></div>
+      </div>
+      <div class="contact-row">
+        <div class="c-icon">✉️</div>
+        <div><div class="c-label">Email</div><div class="c-val">hello@iwosandental.com</div></div>
+      </div>
+      <div class="contact-row" style="border:none">
+        <div class="c-icon">📱</div>
+        <div><div class="c-label">WhatsApp</div><div class="c-val">+234 000 000 0000</div></div>
+      </div>
+    </div>
+    <div class="hours-card">
+      <h3>Opening Hours</h3>
+      <div class="h-row"><span class="h-day">Monday – Friday</span><span class="h-time open">8:00 AM – 6:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Saturday</span><span class="h-time open">9:00 AM – 3:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Sunday</span><span class="h-time closed">Closed</span></div>
+      <div class="h-row" style="border:none"><span class="h-day">Public Holidays</span><span class="h-time open">By Appointment</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="appointment" id="appointment">
+  <div class="appt-wrap">
+    <div class="sec-label" style="text-align:center">Get Started</div>
+    <div class="sec-title">Book Your Appointment</div>
+    <div class="sec-sub">Request a visit in under 2 minutes. We'll confirm within 24 hours.</div>
+    <div class="form-box">
+      <div class="f-row">
+        <div class="f-group"><label>Full Name</label><input type="text" placeholder="e.g. Chidi Okonkwo"/></div>
+        <div class="f-group"><label>Phone Number</label><input type="tel" placeholder="+234 xxx xxxx"/></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+        <div class="f-group"><label>Preferred Date</label><input type="date"/></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group f-full"><label>Service Needed</label>
+          <select>
+            <option>-- Select a service --</option>
+            <option>Teeth Cleaning</option>
+            <option>Dental Examination</option>
+            <option>Teeth Whitening</option>
+            <option>Fillings & Restorations</option>
+            <option>Crowns & Bridges</option>
+            <option>Children's Dentistry</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="f-row">
+        <div class="f-group f-full"><label>Notes (Optional)</label>
+          <textarea placeholder="Any concerns or special requests?"></textarea>
+        </div>
+      </div>
+      <button class="f-submit">🦷 Submit Appointment Request</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div style="text-align:center">
+      <div class="sec-label">FAQ</div>
+      <div class="sec-title">Common Questions</div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggle(this)">Is the treatment painful? <span class="arrow">▾</span></div>
+        <div class="faq-a">We use modern anaesthesia and gentle techniques to ensure your comfort. Most patients are pleasantly surprised by how pain-free their visit is.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">How often should I visit the dentist? <span class="arrow">▾</span></div>
+        <div class="faq-a">We recommend a check-up and cleaning every 6 months. Regular visits help catch small problems before they become bigger (and more expensive) ones.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">Do you treat children? <span class="arrow">▾</span></div>
+        <div class="faq-a">Absolutely! We love seeing young patients. Our team is trained in paediatric dentistry and creates a fun, stress-free experience for kids.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">How long does teeth whitening last? <span class="arrow">▾</span></div>
+        <div class="faq-a">Professional whitening can last 1–3 years depending on your diet and oral habits. We'll advise on the best maintenance routine after your treatment.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggle(this)">Can I walk in without an appointment? <span class="arrow">▾</span></div>
+        <div class="faq-a">Walk-ins are welcome for urgent care. However, we recommend booking an appointment in advance to ensure you're seen promptly and without a long wait.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-grid">
+    <div class="f-brand">
+      <div class="f-brand-name">Iwosan Dental Clinic</div>
+      <p>Bringing healthy, confident smiles to Lagos one patient at a time. Gentle care. Expert results.</p>
+    </div>
+    <div class="f-col">
+      <h4>Services</h4>
+      <a href="#">Teeth Cleaning</a>
+      <a href="#">Teeth Whitening</a>
+      <a href="#">Fillings</a>
+      <a href="#">Children's Dentistry</a>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <a href="#">📍 Lagos, Nigeria</a>
+      <a href="#">📞 +234 000 000 0000</a>
+      <a href="#">✉️ hello@iwosandental.com</a>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2026 Iwosan Dental Clinic. All rights reserved.</span>
+    <span>Built by <span class="highlight">UD_VELOPS</span></span>
+  </div>
+</footer>
+
+<script>
+function toggle(el){
+  el.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>
